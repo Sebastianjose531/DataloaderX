@@ -1,0 +1,102 @@
+1.Create data frame
+
+
+2. Create New Column
+
+
+# ADDED COLUMN with default or constant values
+ df_new =df_1.withColumn(("School_name"), lit("St.Joseph hr sec school"))
+ df_new.show()
+
+what is Lit?
+-------------
+
+
+
+# Add column with default value
+
+df = df.withColumn("new_column_static", lit("Hello"))
+
+
+2.CASE & otherwise
+
+1. # ADD COLUMN with values based on conditions using Single When Condition
+---------------------------------------------------------------------------
+
+
+
+df=df_1.withColumn("Grade",when(col("Mark") >90, "Pass").otherwise ("Fail") )
+df.show()
+
+
+
+
+2.# ADD COLUMN with values based on conditions using Multiple When Condition
+---------------------------------------------------------------------------
+
+df= df_1.withColumn("Grade",
+                     when(col("Mark")>=90 ,"S")
+                    .when(col("Mark").between(81,90),"A")
+                    .when(col("Mark").between(71,80),"B")
+                    .otherwise("Fail"))                   
+df.show() 
+
+
+
+3. # Create two column with Pre defined values using existing column values
+---------------------------------------------------------------------------
+
+df_2=df.withColumn("Mark_5" ,col("mark") + 5)\
+        .withColumn("Award", when(col("Grade") == 'S' ,"Gold Medal").otherwise("Silver_Medal"))
+df_2.show()   
+
+
+
+4. rename Colum
+---------------
+
+# Rename single Column 
+---------------------
+renamed_df=df_2.withColumnRenamed("id","Roll_number")
+
+
+# Rename Multi Column
+---------------------
+renamed_df=df_2.withColumnRenamed("id","Roll_number").withColumnRenamed("name","First_name")
+
+
+
+
+5. Drop Column
+----------------
+
+# Drop a column
+df = df.drop("unwanted_column") 
+
+
+6.drop Rows
+------------
+
+
+df_filtered = df.filter(df.name == "naveen")
+
+7.delete rows based on conditions
+---------------------------------
+
+
+df_filtered = df.filter(df.age >= 28)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
